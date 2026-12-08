@@ -1,12 +1,14 @@
 # 聖明王院道具一括注文システム
 
-Cloudflare Workers + D1 で動く注文集約アプリです。本番入口は
-`https://bulkpurchase.showway.biz/` です。
+Cloudflare Workers + D1 で動く注文集約アプリです。本番 URL は
+`https://bulkpurchase-worker.myouougoma.workers.dev/` です。
+旧入口 `https://bulkpurchase.showway.biz/` は、`showway.biz` ゾーンの Redirect Rule で
+本番 URL へ 302 で飛ばしています (2026-12-08)。
 
 ## 構成
 
 - `worker/`: 注文画面、API、PDF 生成、定期送信、D1 マイグレーション
-- `edge-proxy/`: 独自ドメインから本体 Worker への中継
+- `edge-proxy/`: 独自ドメインから本体 Worker への中継 (2026-12-08 の Redirect Rule 以降は使っていない)
 - `worker/README.md`: 開発、設定、デプロイ手順
 - `docs/rails-retirement.md`: Rails 版の廃止状況とデータ保全の確認項目
 - `docs/dependency-updates.md`: Dependabot 更新 PR の運用

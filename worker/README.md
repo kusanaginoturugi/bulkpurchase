@@ -1,8 +1,8 @@
 # Cloudflare Workers 版
 
 注文画面・API・PDF 生成・定期送信を提供する本体 Worker です。D1 は
-`bulkpurchase-db`、本番 URL は `https://bulkpurchase.showway.biz/` です。
-独自ドメインのリクエストは `edge-proxy/` が中継します。
+`bulkpurchase-db`、本番 URL は `https://bulkpurchase-worker.myouougoma.workers.dev/` です。
+旧入口 `bulkpurchase.showway.biz` は Redirect Rule で本番 URL へ飛ばしており、`edge-proxy/` の中継は使っていません。
 
 ## 開発と確認
 
@@ -37,9 +37,9 @@ npx wrangler deploy --config ../edge-proxy/wrangler.jsonc
 ```
 
 Authentik の登録済み戻り先は
-`https://bulkpurchase.showway.biz/session/authentik/callback` です。
-本体 Worker の確認用 URL は
-`https://bulkpurchase-worker.myouougoma.workers.dev/health` です。
+`https://bulkpurchase-worker.myouougoma.workers.dev/auth/callback` です。
+旧入口用の `https://bulkpurchase.showway.biz/session/authentik/callback` も残っています。
+死活確認は `https://bulkpurchase-worker.myouougoma.workers.dev/health` です。
 
 ## データ保全
 

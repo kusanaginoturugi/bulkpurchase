@@ -21,11 +21,17 @@
 
 1. Rails の最終 production SQLite DB と添付ファイルがある場合はそれらを、安全な場所へバックアップし、復元できることを確認する。DB や秘密情報を Git に入れない。
 2. D1 の本番 DB `bulkpurchase-db` を `worker/README.md` のコマンドでエクスポートして保管し、復元手順を確認する。対象アカウントと DB 名を実行前に確認する。
-3. `https://bulkpurchase.showway.biz/health`、ログイン、注文の保存・提出、管理画面、PDF 生成、定期送信結果を確認する。定期送信は実際の月次サイクルで一度確認する。
+3. `https://bulkpurchase-worker.myouougoma.workers.dev/health`、ログイン、注文の保存・提出、管理画面、PDF 生成、定期送信結果を確認する。定期送信は実際の月次サイクルで一度確認する。
 4. EC2 の Rails サービスが停止していることを確認する。稼働していれば、Worker への切替とデータ保全を確認した上で停止する。
 5. push 後に GitHub Actions の CI が通ることを確認する。
 6. GitHub の Settings → Advanced Security で Dependabot alerts と Dependabot security updates の有効化状況を確認する。`dependabot.yml` は npm のバージョン更新 PR を設定済み。
 7. 復旧に不要と判断できたら、EC2 と Rails 専用の GitHub Secrets、Authentik 設定を整理する。
+
+## 2026-12-08 の確認
+
+- 旧サーバ (showway-t4g 上のコンテナ `showway-c-t4g`) の `bulkpurchase.service` は inactive / disabled で、プロセスも無い。Rails 版は停止済み (上の 4 は完了)。
+- アプリは `/home/admin/archives/bulkpurchase/` に移されており、最終 production SQLite (`storage/production.sqlite3`、最終更新 2026-09-24) が残っている。
+- 本番 URL を `https://bulkpurchase-worker.myouougoma.workers.dev/` に変え、`bulkpurchase.showway.biz` は Redirect Rule で 302。Authentik の provider `bulkpurchase` に Redirect URI `https://bulkpurchase-worker.myouougoma.workers.dev/auth/callback` を追加し、サインインを確認した。
 
 ## 復旧の参照先
 

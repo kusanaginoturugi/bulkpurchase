@@ -1,5 +1,9 @@
 # 独自ドメイン中継Worker
 
+> 2026-12-08 から使っていない。`bulkpurchase.showway.biz` は `showway.biz` ゾーンの Redirect Rule で
+> `https://bulkpurchase-worker.myouougoma.workers.dev` へ 302 で飛ばしている (Redirect Rule は Worker より先に処理される)。
+> 以下は中継していたころの説明。
+
 `bulkpurchase.showway.biz` を、本体Worker
 `https://bulkpurchase-worker.myouougoma.workers.dev` へ中継します。
 

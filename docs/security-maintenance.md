@@ -54,5 +54,5 @@ Cloudflare Workers + D1 (npm) なので、Hugo 本体・テーマ・Cloudflare P
   edge-proxy は変更していないので再デプロイ不要。
 
 ```sh
-curl -sSI https://bulkpurchase.showway.biz/ | grep -iE 'content-security|x-frame|strict-transport|permissions-policy'
+curl -sSI https://bulkpurchase-worker.myouougoma.workers.dev/ | grep -iE 'content-security|x-frame|strict-transport|permissions-policy'
 ```

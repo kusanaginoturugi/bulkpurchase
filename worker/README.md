@@ -21,9 +21,10 @@ npx wrangler deploy --dry-run --config ../edge-proxy/wrangler.jsonc
 
 ## 本番設定とデプロイ
 
-`wrangler.jsonc` に本体 Worker と D1 の接続先があります。`edge-proxy/wrangler.jsonc`
-には独自ドメインの設定があります。両 Worker は別の Cloudflare アカウントです。
-デプロイ前に対象アカウントを確認してください。
+`wrangler.jsonc` に本体 Worker と D1 の接続先があります。本体 Worker と D1 は
+`account_id` が `11491cf8…` のアカウント (`myouougoma.workers.dev`) にあります。
+デプロイ前に、使う API トークンがこのアカウントのものか確認してください。
+`showway.biz` のアカウントのトークンでは本体 Worker をデプロイできません。
 
 本体 Worker には `AUTHENTIK_CLIENT_SECRET` と `SESSION_SECRET` が必要です。
 通知メールを使う場合は `RESEND_API_KEY` と `RESEND_FROM` も設定します。
@@ -33,8 +34,10 @@ npx wrangler deploy --dry-run --config ../edge-proxy/wrangler.jsonc
 cd worker
 npm run d1:migrate:remote
 npm run deploy
-npx wrangler deploy --config ../edge-proxy/wrangler.jsonc
 ```
+
+`edge-proxy` は使っていないので、通常のデプロイでは再デプロイしません。CI は今も
+dry-run でビルドだけ確認しています。扱いは [edge-proxy/README.md](../edge-proxy/README.md) を参照してください。
 
 Authentik の登録済み戻り先は
 `https://bulkpurchase-worker.myouougoma.workers.dev/auth/callback` です。
